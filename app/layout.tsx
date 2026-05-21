@@ -1,8 +1,11 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
+import { cookies, headers } from 'next/headers'
 import SessionProvider from '@/components/global/SessionProvider'
 import SiteChrome from '@/components/global/SiteChrome'
+import { I18nProvider } from '@/components/providers/I18nProvider'
+import type { Locale } from '@/lib/i18n'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -42,13 +45,24 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
+  // Prefer cookie (user's explicit choice), fall back to middleware-detected header
+  const cookieStore = cookies()
+  const headerStore = headers()
+  const lang =
+    cookieStore.get('lang')?.value ??
+    headerStore.get('x-locale') ??
+    'es'
+  const initialLocale: Locale = lang === 'en' ? 'en' : 'es'
+
   return (
-    <html lang="es" className={inter.variable}>
+    <html lang={initialLocale} className={inter.variable}>
       <body>
         <SessionProvider>
-          <SiteChrome>
-            {children}
-          </SiteChrome>
+          <I18nProvider initialLocale={initialLocale}>
+            <SiteChrome>
+              {children}
+            </SiteChrome>
+          </I18nProvider>
         </SessionProvider>
       </body>
     </html>

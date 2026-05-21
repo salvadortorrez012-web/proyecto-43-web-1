@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { experiences } from '@/lib/experiences'
 import { ChevronLeft, Lock, Users, Calendar, Phone, Mail, User, MessageSquare, ShoppingCart } from 'lucide-react'
+import { useI18n } from '@/components/providers/I18nProvider'
 
 const CUTOFF_HOUR = 23
 const CUTOFF_MINUTE = 30
@@ -26,10 +27,11 @@ function getMinBookingDate(): string {
   return d.toISOString().split('T')[0]
 }
 
-function formatDate(isoDate: string): string {
-  return new Date(isoDate + 'T00:00:00').toLocaleDateString('en-GB', {
-    weekday: 'long', day: 'numeric', month: 'long',
-  })
+function formatDate(isoDate: string, locale: string): string {
+  return new Date(isoDate + 'T00:00:00').toLocaleDateString(
+    locale === 'en' ? 'en-GB' : 'es-ES',
+    { weekday: 'long', day: 'numeric', month: 'long' }
+  )
 }
 
 const schema = z.object({
@@ -74,6 +76,8 @@ function Field({ label, icon, error, children }: { label: string; icon: React.Re
 export default function CheckoutPage({ params }: { params: { slug: string } }) {
   const experience = experiences.find((e) => e.slug === params.slug)
   if (!experience) notFound()
+
+  const { t, locale } = useI18n()
 
   const defaultTier = experience.pricingTiers?.[0]
   const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm<FormData>({
@@ -140,34 +144,34 @@ export default function CheckoutPage({ params }: { params: { slug: string } }) {
       <div className="max-w-[960px] mx-auto px-3 sm:px-4">
 
         <Link href={`/experiencias/${params.slug}`} className="inline-flex items-center gap-1.5 text-[#1a3a5c] hover:text-[#f5920a] text-sm font-semibold mb-5 transition-colors">
-          <ChevronLeft className="w-4 h-4" /> Back to activity
+          <ChevronLeft className="w-4 h-4" /> {t.checkout_back}
         </Link>
 
         <div className="grid lg:grid-cols-[1fr_300px] gap-6 items-start">
 
           {/* ── Mobile-only order summary (shown above form) ── */}
           <div className="lg:hidden bg-white shadow-sm p-4 flex flex-col gap-2">
-            <h3 className="font-bold text-[#222] text-sm uppercase tracking-wide border-b border-gray-100 pb-2">Order Summary</h3>
+            <h3 className="font-bold text-[#222] text-sm uppercase tracking-wide border-b border-gray-100 pb-2">{t.checkout_summary}</h3>
             <div className="text-sm font-semibold text-[#333]">{experience.title}</div>
             {tierLabel && <div className="text-xs text-[#888]">{tierLabel}</div>}
             {hasDeposit ? (
               <div className="flex flex-col gap-1 border-t border-gray-100 pt-2 text-sm">
                 <div className="flex justify-between text-[#999]">
-                  <span>Precio total actividad</span>
+                  <span>{t.checkout_full_price}</span>
                   <span>€{fullTotal.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-[#999]">
-                  <span>Resto en el lugar</span>
+                  <span>{t.checkout_remaining}</span>
                   <span>€{remainingAtVenue.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between font-extrabold text-[#f5920a] text-base pt-1 border-t border-gray-100 mt-1">
-                  <span>Reserva ahora</span>
+                  <span>{t.checkout_book_now}</span>
                   <span>€{depositTotal.toFixed(2)}</span>
                 </div>
               </div>
             ) : (
               <div className="flex items-center justify-between text-sm border-t border-gray-100 pt-2">
-                <span className="text-[#666]">{isFlat ? 'Total fijo' : `€${tierPrice} × ${people}`}</span>
+                <span className="text-[#666]">{isFlat ? t.checkout_fixed_label : `€${tierPrice} × ${people}`}</span>
                 <span className="font-extrabold text-[#f5920a] text-lg">€{fullTotal.toFixed(2)}</span>
               </div>
             )}
@@ -179,7 +183,7 @@ export default function CheckoutPage({ params }: { params: { slug: string } }) {
             {/* Tier selector */}
             {experience.pricingTiers && experience.pricingTiers.length > 0 && (
               <div className="bg-white shadow-sm p-5 sm:p-6">
-                <h2 className="font-bold text-[#222] text-base mb-4">Select your option</h2>
+                <h2 className="font-bold text-[#222] text-base mb-4">{t.checkout_select}</h2>
                 <div className="flex flex-col gap-2">
                   {experience.pricingTiers.map((tier) => {
                     const isSelected = tierLabel === tier.label
@@ -195,11 +199,11 @@ export default function CheckoutPage({ params }: { params: { slug: string } }) {
                         <span className="font-semibold">{tier.label}</span>
                         <span className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
                           <span className={`font-bold ${isSelected ? 'text-[#f5920a]' : 'text-[#333]'}`}>
-                            €{tier.price}{!isPrivate && <span className="font-normal text-[#888]">/pers</span>}
+                            €{tier.price}{!isPrivate && <span className="font-normal text-[#888]">{t.checkout_per_person}</span>}
                           </span>
                           {tDeposit !== undefined && (
                             <span className="bg-[#1a3a5c] text-white text-xs font-bold px-2 py-0.5 rounded-full whitespace-nowrap">
-                              Reserva €{tDeposit}{!isPrivate ? '/pers' : ''}
+                              {t.checkout_deposit_badge} €{tDeposit}{!isPrivate ? t.checkout_per_person : ''}
                             </span>
                           )}
                         </span>
@@ -215,28 +219,28 @@ export default function CheckoutPage({ params }: { params: { slug: string } }) {
 
             {/* Contact details */}
             <div className="bg-white shadow-sm p-5 sm:p-6">
-              <h2 className="font-bold text-[#222] text-base mb-4">Your details</h2>
+              <h2 className="font-bold text-[#222] text-base mb-4">{t.checkout_details}</h2>
               <div className="grid sm:grid-cols-2 gap-4">
-                <Field label="Full name" icon={<User className="w-4 h-4" />} error={errors.name?.message}>
+                <Field label={t.checkout_name} icon={<User className="w-4 h-4" />} error={errors.name?.message}>
                   <input {...register('name')} type="text" placeholder="John Doe" className={inputClass(!!errors.name)} />
                 </Field>
-                <Field label="Email" icon={<Mail className="w-4 h-4" />} error={errors.email?.message}>
+                <Field label={t.checkout_email} icon={<Mail className="w-4 h-4" />} error={errors.email?.message}>
                   <input {...register('email')} type="email" placeholder="john@email.com" className={inputClass(!!errors.email)} />
                 </Field>
-                <Field label="Phone" icon={<Phone className="w-4 h-4" />} error={errors.phone?.message}>
+                <Field label={t.checkout_phone} icon={<Phone className="w-4 h-4" />} error={errors.phone?.message}>
                   <input {...register('phone')} type="tel" placeholder="+34 612 345 678" maxLength={16} className={inputClass(!!errors.phone)} />
                 </Field>
-                <Field label="Number of people" icon={<Users className="w-4 h-4" />} error={errors.people?.message}>
+                <Field label={t.checkout_people} icon={<Users className="w-4 h-4" />} error={errors.people?.message}>
                   <input
                     {...register('people')}
                     type="number" min={1} max={experience.maxGroupSize}
                     disabled={isFlat}
                     className={`${inputClass(!!errors.people)} ${isFlat ? 'opacity-50 cursor-not-allowed' : ''}`}
                   />
-                  {isFlat && <p className="text-xs text-[#999] mt-1">Precio fijo — barco completo (máx. {experience.maxGroupSize} pers.)</p>}
+                  {isFlat && <p className="text-xs text-[#999] mt-1">{t.checkout_flat_note} (máx. {experience.maxGroupSize} pers.)</p>}
                 </Field>
                 <div className="sm:col-span-2">
-                  <Field label="Preferred date" icon={<Calendar className="w-4 h-4" />} error={errors.date?.message}>
+                  <Field label={t.checkout_date} icon={<Calendar className="w-4 h-4" />} error={errors.date?.message}>
                     <input
                       {...register('date')}
                       type="date"
@@ -260,18 +264,18 @@ export default function CheckoutPage({ params }: { params: { slug: string } }) {
                     )}
                     {!dateAvailability.blocked && !dateAvailability.checking && isPastCutoff() && (
                       <p className="text-xs text-amber-600 bg-amber-50 border border-amber-200 px-3 py-2 mt-1 leading-relaxed">
-                        ⚠️ Tonight&apos;s booking window has closed (23:30). The earliest available date is <strong>{formatDate(getMinBookingDate())}</strong>.
+                        ⚠️ {t.checkout_closed_prefix} <strong>{formatDate(getMinBookingDate(), locale)}</strong>.
                       </p>
                     )}
                     {!dateAvailability.blocked && !dateAvailability.checking && !isPastCutoff() && (
                       <p className="text-xs text-[#999] mt-1">
-                        Bookings close at 23:30 the day before your chosen date.
+                        {t.checkout_closing}
                       </p>
                     )}
                   </Field>
                 </div>
                 <div className="sm:col-span-2">
-                  <Field label="Special requests (optional)" icon={<MessageSquare className="w-4 h-4" />} error={errors.specialRequests?.message}>
+                  <Field label={t.checkout_special} icon={<MessageSquare className="w-4 h-4" />} error={errors.specialRequests?.message}>
                     <textarea {...register('specialRequests')} rows={3} placeholder="Allergies, accessibility needs, special occasions…" className={`${inputClass(!!errors.specialRequests)} resize-none`} />
                   </Field>
                 </div>
@@ -286,56 +290,56 @@ export default function CheckoutPage({ params }: { params: { slug: string } }) {
               className="w-full bg-[#f5920a] hover:bg-[#e07e08] active:bg-[#c96d07] disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold text-base py-4 flex items-center justify-center gap-2 transition-colors min-h-[56px]"
             >
               {submitting ? (
-                <><span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" /> Redirecting to payment…</>
+                <><span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" /> {t.checkout_redirecting}</>
               ) : (
-                <><ShoppingCart className="w-5 h-5" /> {hasDeposit ? `Pay deposit €${depositTotal.toFixed(2)}` : `Pay €${fullTotal.toFixed(2)}`} securely</>
+                <><ShoppingCart className="w-5 h-5" /> {hasDeposit ? `${t.checkout_pay_deposit} €${depositTotal.toFixed(2)}` : `${t.checkout_pay_full} €${fullTotal.toFixed(2)}`}</>
               )}
             </button>
 
             <p className="text-center text-xs text-[#aaa] flex items-center justify-center gap-1">
-              <Lock className="w-3 h-3" /> Secure payment · PCI DSS Level 1 · Powered by PayComet
+              <Lock className="w-3 h-3" /> {t.checkout_secure}
             </p>
           </form>
 
           {/* ── Right: order summary (desktop only) ── */}
           <div className="hidden lg:flex bg-white shadow-sm p-5 flex-col gap-4 lg:sticky lg:top-4">
-            <h3 className="font-bold text-[#222] text-sm uppercase tracking-wide border-b border-gray-100 pb-3">Order Summary</h3>
+            <h3 className="font-bold text-[#222] text-sm uppercase tracking-wide border-b border-gray-100 pb-3">{t.checkout_summary}</h3>
             <div className="text-sm font-semibold text-[#333] leading-snug">{experience.title}</div>
             {tierLabel && <div className="text-xs text-[#888]">{tierLabel}</div>}
             <div className="flex flex-col gap-2 text-sm border-t border-gray-100 pt-3">
               {hasDeposit ? (
                 <>
                   <div className="flex justify-between text-[#999]">
-                    <span>Precio total actividad</span>
+                    <span>{t.checkout_full_price}</span>
                     <span>€{fullTotal.toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between text-[#999]">
-                    <span>Resto en el lugar</span>
+                    <span>{t.checkout_remaining}</span>
                     <span>€{remainingAtVenue.toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between font-extrabold text-[#f5920a] text-lg border-t border-gray-100 pt-2 mt-1">
-                    <span>Reserva ahora</span><span>€{depositTotal.toFixed(2)}</span>
+                    <span>{t.checkout_book_now}</span><span>€{depositTotal.toFixed(2)}</span>
                   </div>
                 </>
               ) : (
                 <>
-                  {!isFlat && <div className="flex justify-between text-[#666]"><span>Per person</span><span>€{tierPrice}</span></div>}
-                  {!isFlat && <div className="flex justify-between text-[#666]"><span>People</span><span>× {people}</span></div>}
+                  {!isFlat && <div className="flex justify-between text-[#666]"><span>{t.checkout_per_person_label}</span><span>€{tierPrice}</span></div>}
+                  {!isFlat && <div className="flex justify-between text-[#666]"><span>{t.checkout_people_label}</span><span>× {people}</span></div>}
                   <div className="flex justify-between font-extrabold text-[#f5920a] text-lg border-t border-gray-100 pt-2 mt-1">
-                    <span>Total</span><span>€{fullTotal.toFixed(2)}</span>
+                    <span>{t.checkout_total}</span><span>€{fullTotal.toFixed(2)}</span>
                   </div>
                 </>
               )}
             </div>
             <div className="bg-[#f5f5f5] px-3 py-2.5 text-xs text-[#666] leading-relaxed">
-              {hasDeposit && <><span className="text-[#1a3a5c] font-semibold">✓ Solo se cobra la reserva ahora — el resto se paga en el lugar</span><br /></>}
-              ✓ Free cancellation up to 48h before<br />
-              ✓ Confirmation within 2 hours<br />
-              ✓ Safety equipment included
+              {hasDeposit && <><span className="text-[#1a3a5c] font-semibold">✓ {t.checkout_deposit_note}</span><br /></>}
+              ✓ {t.checkout_cancellation}<br />
+              ✓ {t.checkout_confirmation}<br />
+              ✓ {t.checkout_safety}
             </div>
             <div className="flex items-center gap-2 text-xs text-[#888]">
               <Lock className="w-3.5 h-3.5 text-[#1a3a5c] flex-shrink-0" />
-              Your card details never touch our servers
+              {t.checkout_card_note}
             </div>
           </div>
         </div>

@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Experience } from '@/types/experience'
+import { useI18n } from '@/components/providers/I18nProvider'
 
 interface ExperienceCardProps {
   experience: Experience
@@ -28,6 +29,7 @@ function StarRow({ rating, reviewCount }: { rating: number; reviewCount: number 
 }
 
 export default function ExperienceCard({ experience }: ExperienceCardProps) {
+  const { t } = useI18n()
   return (
     <article className="bg-white overflow-hidden shadow-sm active:shadow-md transition-shadow">
 
@@ -45,7 +47,7 @@ export default function ExperienceCard({ experience }: ExperienceCardProps) {
           />
           {experience.badge && (
             <span className="absolute top-3 left-3 bg-[#f5920a] text-white text-[10px] font-bold px-2.5 py-1 uppercase tracking-wide rounded-sm shadow">
-              🔥 Likely to Sell Out
+              🔥 {t.card_badge}
             </span>
           )}
         </div>
@@ -78,7 +80,7 @@ export default function ExperienceCard({ experience }: ExperienceCardProps) {
             <div className="flex flex-col gap-1 min-w-0">
               <StarRow rating={experience.rating} reviewCount={experience.reviewCount} />
               <div className="flex items-baseline gap-1">
-                <span className="text-[11px] text-[#999]">From</span>
+                <span className="text-[11px] text-[#999]">{t.card_from}</span>
                 <span className="text-[#f5920a] font-extrabold text-xl leading-none">{experience.priceLabel}</span>
               </div>
             </div>
@@ -88,7 +90,7 @@ export default function ExperienceCard({ experience }: ExperienceCardProps) {
               href={`/experiencias/${experience.slug}`}
               className="bg-[#f5920a] hover:bg-[#e07e08] active:bg-[#c96d07] text-white text-sm font-bold uppercase px-4 py-2.5 rounded-full transition-colors whitespace-nowrap flex-shrink-0 min-h-[44px] flex items-center"
             >
-              View Tour →
+              {t.card_view}
             </Link>
           </div>
         </div>

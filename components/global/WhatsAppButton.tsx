@@ -2,11 +2,13 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, MessageCircle } from 'lucide-react'
+import { X } from 'lucide-react'
 import { WHATSAPP_CTA_URL } from '@/lib/constants'
 import { trackInteraction } from '@/lib/session'
+import { useI18n } from '@/components/providers/I18nProvider'
 
 export default function WhatsAppButton() {
+  const { t } = useI18n()
   const [showTooltip, setShowTooltip] = useState(false)
   const [dismissed, setDismissed] = useState(false)
 
@@ -37,7 +39,7 @@ export default function WhatsAppButton() {
             >
               <X className="w-3 h-3 text-white" />
             </button>
-            <p>¿Tienes dudas? 💬 Respondemos en menos de 10 minutos.</p>
+            <p>{t.whatsapp_tooltip}</p>
             <div className="absolute -bottom-2 right-8 w-4 h-4 bg-white rotate-45" />
           </motion.div>
         )}

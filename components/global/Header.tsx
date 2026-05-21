@@ -4,21 +4,39 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Phone, Clock, Mail, ShoppingCart, Menu, X } from 'lucide-react'
+import { useI18n } from '@/components/providers/I18nProvider'
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { t, locale, setLocale } = useI18n()
+
+  const navItems = [
+    { label: t.nav_activities, href: '/#experiencias' },
+    { label: t.nav_groups, href: '/grupos' },
+    { label: t.nav_contact, href: '#contacto' },
+  ]
+
+  const mobileNavItems = [
+    { label: t.nav_activities, href: '/#experiencias', icon: '🏄' },
+    { label: t.nav_groups, href: '/grupos', icon: '👥' },
+    { label: t.nav_account, href: '/account', icon: '👤' },
+    { label: t.nav_cart, href: '/cart', icon: '🛒' },
+    { label: t.nav_faq, href: '/faq', icon: '❓' },
+    { label: t.nav_contact, href: '#contacto', icon: '📞' },
+  ]
 
   return (
     <header className="w-full z-50 bg-white border-b border-gray-100">
 
-      {/* Top Bar — hidden on xs, visible from sm */}
+      {/* Top Bar */}
       <div className="hidden sm:block bg-[#f7f7f7] border-b border-gray-200">
         <div className="max-w-[1200px] mx-auto px-4 py-1.5 flex justify-between items-center text-[12px] text-[#666]">
-          <div className="flex items-center gap-1 truncate mr-4">
-            <span className="font-semibold text-[#333] whitespace-nowrap">¿Sabías?</span>
-            <span className="hidden md:inline">Puedes leer TenerifeDreamsExcursion en español.</span>
-            <a href="#" className="text-[#1a3a5c] hover:underline whitespace-nowrap">Continuar en español. 🇪🇸</a>
-          </div>
+          <button
+            onClick={() => setLocale(locale === 'es' ? 'en' : 'es')}
+            className="flex items-center gap-1.5 text-[#1a3a5c] hover:underline whitespace-nowrap font-medium transition-colors"
+          >
+            {locale === 'es' ? '🇬🇧' : '🇪🇸'} {t.lang_toggle}
+          </button>
           <div className="flex items-center gap-4 text-[#888] flex-shrink-0">
             <a href="https://wa.me/34822684504" target="_blank" rel="noopener noreferrer" className="hover:text-[#25D366] transition-colors p-1"><WhatsAppIcon className="w-4 h-4" /></a>
             <a href="mailto:info@tenerifedreamsexcursion.com" className="hover:text-[#1a3a5c] transition-colors p-1"><Mail className="w-4 h-4" /></a>
@@ -58,13 +76,9 @@ export default function Header() {
             9h à 22h
           </div>
           <div className="w-px h-5 bg-gray-200" />
-          {[
-            { label: 'ACTIVITIES', href: '/#experiencias' },
-            { label: 'GROUPS', href: '/grupos' },
-            { label: 'CONTACT US', href: '#contacto' },
-          ].map((item) => (
+          {navItems.map((item) => (
             <Link
-              key={item.label}
+              key={item.href}
               href={item.href}
               className="text-[13px] font-bold text-[#1a3a5c] hover:text-[#f5920a] transition-colors tracking-wide uppercase whitespace-nowrap"
             >
@@ -124,16 +138,9 @@ export default function Header() {
 
             {/* Nav links */}
             <nav className="flex flex-col px-4 py-3 gap-2">
-              {[
-                { label: 'Activities', href: '/#experiencias', icon: '🏄' },
-                { label: 'Groups', href: '/grupos', icon: '👥' },
-                { label: 'My Account', href: '/account', icon: '👤' },
-                { label: 'My Cart', href: '/cart', icon: '🛒' },
-                { label: 'FAQ', href: '/faq', icon: '❓' },
-                { label: 'Contact Us', href: '#contacto', icon: '📞' },
-              ].map((item) => (
+              {mobileNavItems.map((item) => (
                 <Link
-                  key={item.label}
+                  key={item.href}
                   href={item.href}
                   className="flex items-center gap-3 px-4 py-3.5 text-[15px] font-semibold text-[#333] hover:text-[#f5920a] hover:bg-pink-50 rounded-xl transition-colors"
                   onClick={() => setMobileMenuOpen(false)}
@@ -142,6 +149,14 @@ export default function Header() {
                   {item.label}
                 </Link>
               ))}
+              {/* Language toggle */}
+              <button
+                onClick={() => { setLocale(locale === 'es' ? 'en' : 'es'); setMobileMenuOpen(false) }}
+                className="flex items-center gap-3 px-4 py-3.5 text-[15px] font-semibold text-[#333] hover:text-[#f5920a] hover:bg-pink-50 rounded-xl transition-colors"
+              >
+                <span className="text-xl w-7 text-center">{locale === 'es' ? '🇬🇧' : '🇪🇸'}</span>
+                {t.lang_toggle}
+              </button>
             </nav>
 
             <div className="mx-4 mb-4 mt-1">
@@ -151,7 +166,7 @@ export default function Header() {
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 w-full bg-[#25D366] text-white font-bold text-sm py-3.5 rounded-xl"
               >
-                <WhatsAppIcon className="w-5 h-5" /> WhatsApp us
+                <WhatsAppIcon className="w-5 h-5" /> {t.nav_whatsapp}
               </a>
             </div>
           </motion.div>

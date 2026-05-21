@@ -6,9 +6,11 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { experiences } from '@/lib/experiences'
 import { Star, Clock, Users, ShoppingCart, Check, AlertCircle, Info, ChevronLeft, X, ChevronRight } from 'lucide-react'
+import { useI18n } from '@/components/providers/I18nProvider'
 
 export default function ExperiencePage({ params }: { params: { slug: string } }) {
   const experience = experiences.find((e) => e.slug === params.slug)
+  const { t } = useI18n()
 
   if (!experience) {
     notFound()
@@ -24,7 +26,7 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
           className="inline-flex items-center gap-1.5 text-[#1a3a5c] hover:text-[#f5920a] font-semibold mb-4 sm:mb-6 transition-colors text-sm"
         >
           <ChevronLeft className="w-4 h-4" />
-          Back to activities
+          {t.detail_back}
         </Link>
 
         {/* Hero card */}
@@ -65,7 +67,7 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
                   </div>
                   <div className="flex items-center gap-1 bg-gray-50 border border-gray-100 px-3 py-1.5 rounded-full">
                     <Users className="w-3.5 h-3.5 text-[#1a3a5c]" />
-                    <span className="text-[#555] text-sm font-medium">Max {experience.maxGroupSize}</span>
+                    <span className="text-[#555] text-sm font-medium">{t.detail_max} {experience.maxGroupSize}</span>
                   </div>
                 </div>
 
@@ -86,14 +88,14 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
 
               {/* Price + CTA */}
               <div className="pt-5 border-t border-gray-100">
-                <p className="text-[#999] text-xs font-medium uppercase tracking-wide mb-1">Price from</p>
+                <p className="text-[#999] text-xs font-medium uppercase tracking-wide mb-1">{t.detail_price_from}</p>
                 <p className="text-[#f5920a] font-extrabold text-4xl mb-4">€{experience.price}</p>
                 <Link
                   href={`/checkout/${experience.slug}`}
                   className="flex items-center justify-center gap-2 w-full bg-[#f5920a] hover:bg-[#e07e08] active:bg-[#c96d07] text-white font-bold text-base py-4 transition-colors"
                 >
                   <ShoppingCart className="w-5 h-5" />
-                  Book Now
+                  {t.detail_book}
                 </Link>
               </div>
             </div>
@@ -102,7 +104,7 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
 
         {/* Photo Gallery — only if gallery images exist */}
         {experience.gallery && experience.gallery.length > 1 && (
-          <GallerySection images={experience.gallery} title={experience.title} />
+          <GallerySection images={experience.gallery} title={experience.title} galleryLabel={t.detail_gallery} />
         )}
 
         {/* Details grid */}
@@ -111,7 +113,7 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
           {/* Description + highlights + includes */}
           <div className="lg:col-span-2 flex flex-col gap-6">
             <div className="bg-white shadow-sm p-5 sm:p-8">
-              <h2 className="font-bold text-[#222] text-xl mb-4">About this activity</h2>
+              <h2 className="font-bold text-[#222] text-xl mb-4">{t.detail_about}</h2>
               <p className="text-[#555] text-[19px] leading-relaxed mb-6">{experience.description}</p>
 
               <div className="grid sm:grid-cols-2 gap-6">
@@ -121,7 +123,7 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
                     <span className="w-5 h-5 bg-[#f5920a]/10 rounded-full flex items-center justify-center flex-shrink-0">
                       <Check className="w-3 h-3 text-[#f5920a]" />
                     </span>
-                    Highlights
+                    {t.detail_highlights}
                   </h3>
                   <ul className="space-y-3">
                     {experience.highlights.map((h, i) => (
@@ -140,7 +142,7 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
                       <span className="w-5 h-5 bg-[#1a3a5c]/10 rounded-full flex items-center justify-center flex-shrink-0">
                         <Info className="w-3 h-3 text-[#1a3a5c]" />
                       </span>
-                      What&apos;s included
+                      {t.detail_includes}
                     </h3>
                     <ul className="space-y-3">
                       {experience.includes.map((item, i) => (
@@ -162,7 +164,7 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
               <div className="bg-white shadow-sm p-5 sm:p-6">
                 <h3 className="font-bold text-[#222] text-base mb-4 flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 text-[#f5920a]" />
-                  Requirements
+                  {t.detail_requirements}
                 </h3>
                 <ul className="space-y-2.5">
                   {experience.requirements.map((req, i) => (
@@ -177,7 +179,7 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
 
             {experience.pricingTiers && experience.pricingTiers.length > 0 && (
               <div className="bg-white shadow-sm p-5 sm:p-6">
-                <h3 className="font-bold text-[#222] text-base mb-4">Prices & Options</h3>
+                <h3 className="font-bold text-[#222] text-base mb-4">{t.detail_pricing}</h3>
                 <div className="flex flex-col gap-2">
                   {experience.pricingTiers.map((tier, i) => (
                     <div key={i} className="flex justify-between items-center bg-gray-50 border border-gray-100 px-4 py-3">
@@ -191,7 +193,7 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
                   className="flex items-center justify-center gap-2 w-full bg-[#f5920a] hover:bg-[#e07e08] text-white font-bold text-sm py-3.5 mt-4 transition-colors"
                 >
                   <ShoppingCart className="w-4 h-4" />
-                  Book Now
+                  {t.detail_book}
                 </Link>
               </div>
             )}
@@ -203,7 +205,7 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
 }
 
 /* ── Gallery with lightbox ─────────────────────────────────────────── */
-function GallerySection({ images, title }: { images: string[]; title: string }) {
+function GallerySection({ images, title, galleryLabel }: { images: string[]; title: string; galleryLabel: string }) {
   const [lightbox, setLightbox] = useState<number | null>(null)
 
   const prev = () => setLightbox((i) => (i! > 0 ? i! - 1 : images.length - 1))
@@ -212,7 +214,7 @@ function GallerySection({ images, title }: { images: string[]; title: string }) 
   return (
     <>
       <div className="bg-white shadow-sm p-5 sm:p-6">
-        <h2 className="font-bold text-[#222] text-xl mb-4">Photo Gallery</h2>
+        <h2 className="font-bold text-[#222] text-xl mb-4">{galleryLabel}</h2>
 
         {/* Grid: first image large, rest smaller */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
@@ -248,7 +250,6 @@ function GallerySection({ images, title }: { images: string[]; title: string }) 
           className="fixed inset-0 bg-black/95 z-[100] flex items-center justify-center"
           onClick={() => setLightbox(null)}
         >
-          {/* Close */}
           <button
             className="absolute top-4 right-4 text-white/80 hover:text-white p-3 z-10"
             onClick={() => setLightbox(null)}
@@ -256,7 +257,6 @@ function GallerySection({ images, title }: { images: string[]; title: string }) 
             <X className="w-7 h-7" />
           </button>
 
-          {/* Prev */}
           <button
             className="absolute left-3 sm:left-6 text-white/80 hover:text-white p-3 z-10"
             onClick={(e) => { e.stopPropagation(); prev() }}
@@ -264,7 +264,6 @@ function GallerySection({ images, title }: { images: string[]; title: string }) 
             <ChevronLeft className="w-8 h-8" />
           </button>
 
-          {/* Image */}
           <div
             className="relative w-full max-w-4xl mx-12 sm:mx-20 aspect-[4/3]"
             onClick={(e) => e.stopPropagation()}
@@ -279,7 +278,6 @@ function GallerySection({ images, title }: { images: string[]; title: string }) 
             />
           </div>
 
-          {/* Next */}
           <button
             className="absolute right-3 sm:right-6 text-white/80 hover:text-white p-3 z-10"
             onClick={(e) => { e.stopPropagation(); next() }}
@@ -287,7 +285,6 @@ function GallerySection({ images, title }: { images: string[]; title: string }) 
             <ChevronRight className="w-8 h-8" />
           </button>
 
-          {/* Counter */}
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/60 text-sm">
             {lightbox + 1} / {images.length}
           </div>
