@@ -25,10 +25,10 @@ export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions)
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-  const { date, slug, reason } = await req.json()
+  const { date, time, slug, reason } = await req.json()
   if (!date) return NextResponse.json({ error: 'date is required' }, { status: 400 })
 
-  const block = await db.availabilityBlock.create({ date, slug: slug || null, reason: reason || null })
+  const block = await db.availabilityBlock.create({ date, time: time || null, slug: slug || null, reason: reason || null })
 
   return NextResponse.json(block, { status: 201 })
 }

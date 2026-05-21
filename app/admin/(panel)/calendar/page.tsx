@@ -34,7 +34,7 @@ export default async function CalendarPage({
   const daysInMonth = new Date(year, month, 0).getDate()
   const endDate = `${year}-${pad(month)}-${daysInMonth}`
 
-  let bookings: { id: string; orderId: string; date: string; slug: string; name: string; people: number }[] = []
+  let bookings: { id: string; orderId: string; date: string; time: string | null; slug: string; name: string; people: number }[] = []
   let blocks: AvailabilityBlock[] = []
 
   try {
@@ -186,7 +186,10 @@ export default async function CalendarPage({
                 >
                   <div>
                     <p className="text-xs font-semibold text-[#222]">{b.name}</p>
-                    <p className="text-[11px] text-[#888]">{activityOptions.find(a => a.value === b.slug)?.label ?? b.slug}</p>
+                    <p className="text-[11px] text-[#888]">
+                      {b.time ? `${b.time} — ` : ''}
+                      {activityOptions.find(a => a.value === b.slug)?.label ?? b.slug}
+                    </p>
                   </div>
                   <span className="text-[11px] text-[#888] flex-shrink-0">{b.people} pax</span>
                 </Link>

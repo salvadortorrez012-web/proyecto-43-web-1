@@ -14,6 +14,7 @@ model PendingOrder {
   email           String
   phone           String
   date            String
+  time            String?
   people          Int
   tierLabel       String
   depositPaid     Float
@@ -31,6 +32,7 @@ model Booking {
   email           String
   phone           String
   date            String
+  time            String?
   people          Int
   tierLabel       String
   depositPaid     Float
@@ -43,6 +45,7 @@ model Booking {
 model AvailabilityBlock {
   id        String   @id @default(cuid())
   date      String
+  time      String?
   slug      String?
   reason    String?
   createdAt DateTime @default(now())

@@ -11,9 +11,9 @@ export async function POST(req: NextRequest) {
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const body = await req.json()
-  const { slug, experienceTitle, tierLabel, name, email, phone, date, people, depositPaid, fullPrice, specialRequests } = body
+  const { slug, experienceTitle, tierLabel, name, email, phone, date, time, people, depositPaid, fullPrice, specialRequests } = body
 
-  if (!slug || !experienceTitle || !tierLabel || !name || !email || !phone || !date) {
+  if (!slug || !experienceTitle || !tierLabel || !name || !email || !phone || !date || !time) {
     return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
   }
 
@@ -27,6 +27,7 @@ export async function POST(req: NextRequest) {
     email,
     phone,
     date,
+    time,
     people: Number(people) || 1,
     tierLabel,
     depositPaid: Number(depositPaid) || 0,

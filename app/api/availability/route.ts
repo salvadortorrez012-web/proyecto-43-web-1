@@ -13,20 +13,37 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const blocks = await db.availabilityBlock.list({ date })
-    // Blocked if there's a block for all activities OR for this specific activity
-    const blocked = blocks.find((b) => b.slug === null || b.slug === slug)
+    const [blocks, bookings] = await Promise.all([
+      db.availabilityBlock.list({ date }),
+      db.booking.findMany({ where: { date, status: 'confirmed' } }),
+    ])
 
-    if (blocked) {
+    // Filter relevant blocks and bookings for this slug
+    const relevantBlocks = blocks.filter((b) => b.slug === null || b.slug === slug)
+    const relevantBookings = bookings.filter((b) => b.slug === slug)
+
+    // Check if there's a whole-day block
+    const wholeDayBlock = relevantBlocks.find((b) => !b.time)
+    if (wholeDayBlock) {
       return NextResponse.json({
         available: false,
-        reason: blocked.reason ?? 'This date is not available for bookings.',
+        reason: wholeDayBlock.reason ?? 'This date is not available for bookings.',
+        blockedTimes: []
       })
     }
 
-    return NextResponse.json({ available: true })
+    // Collect blocked times from specific time blocks and bookings
+    const blockedTimes = new Set<string>()
+    relevantBlocks.forEach((b) => {
+      if (b.time) blockedTimes.add(b.time)
+    })
+    relevantBookings.forEach((b) => {
+      if (b.time) blockedTimes.add(b.time)
+    })
+
+    return NextResponse.json({ available: true, blockedTimes: Array.from(blockedTimes) })
   } catch {
     // On DB error, allow booking — don't block users due to infrastructure issues
-    return NextResponse.json({ available: true })
+    return NextResponse.json({ available: true, blockedTimes: [] })
   }
 }

@@ -49,6 +49,7 @@ export async function POST(req: NextRequest) {
           email: pending.email,
           phone: pending.phone,
           date: pending.date,
+          time: pending.time,
           people: pending.people,
           tierLabel: pending.tierLabel,
           depositPaid: pending.depositPaid,

@@ -13,6 +13,7 @@ const schema = z.object({
   email: z.string().email(),
   phone: z.string().min(9).max(20),
   date: z.string().min(1),
+  time: z.string().min(1),
   people: z.number().int().min(1).max(20),
   tierPrice: z.number().positive(),
   tierLabel: z.string().min(1),
@@ -28,7 +29,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Invalid form data', details: parsed.error.flatten() }, { status: 400 })
     }
 
-    const { slug, name, email, phone, date, people, tierPrice, tierLabel, specialRequests } = parsed.data
+    const { slug, name, email, phone, date, time, people, tierPrice, tierLabel, specialRequests } = parsed.data
 
     // Server-side price verification — never trust the client amount
     const experience = experiences.find((e) => e.slug === slug)
@@ -50,15 +51,28 @@ export async function POST(req: NextRequest) {
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 
     // Server-side availability check — blocks cannot be bypassed from the client
-    const blocks = await db.availabilityBlock.list({ date })
-    const blocked = blocks.find((b) => b.slug === null || b.slug === slug)
-    if (blocked) {
+    const [dbBlocks, bookings] = await Promise.all([
+      db.availabilityBlock.list({ date }),
+      db.booking.findMany({ where: { date, status: 'confirmed' } }),
+    ])
+    const relevantBlocks = dbBlocks.filter((b) => b.slug === null || b.slug === slug)
+    const relevantBookings = bookings.filter((b) => b.slug === slug)
+
+    const wholeDayBlock = relevantBlocks.find((b) => !b.time)
+    if (wholeDayBlock) {
       return NextResponse.json(
-        { error: blocked.reason ?? 'This date is not available for bookings.' },
+        { error: wholeDayBlock.reason ?? 'This date is not available for bookings.' },
         { status: 409 }
       )
     }
 
+    const isTimeBlocked = relevantBlocks.some(b => b.time === time) || relevantBookings.some(b => b.time === time)
+    if (isTimeBlocked) {
+      return NextResponse.json(
+        { error: 'This time slot is no longer available.' },
+        { status: 409 }
+      )
+    }
     const terminal = Number(process.env.PAYCOMET_TERMINAL)
     if (!terminal || isNaN(terminal)) {
       console.error('PAYCOMET_TERMINAL not configured')
@@ -102,6 +116,7 @@ export async function POST(req: NextRequest) {
       email,
       phone,
       date,
+      time,
       people,
       tierLabel,
       depositPaid: chargeEuros,

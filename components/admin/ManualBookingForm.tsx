@@ -17,6 +17,7 @@ export default function ManualBookingForm({ selectedDate }: Props) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
+  const [time, setTime] = useState('')
   const [people, setPeople] = useState(1)
   const [depositPaid, setDepositPaid] = useState(0)
   const [specialRequests, setSpecialRequests] = useState('')
@@ -36,7 +37,7 @@ export default function ManualBookingForm({ selectedDate }: Props) {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (!selectedDate || !expSlug || !tierLabel || !name || !email || !phone) return
+    if (!selectedDate || !expSlug || !tierLabel || !name || !email || !phone || !time) return
     setLoading(true)
     setError('')
 
@@ -51,6 +52,7 @@ export default function ManualBookingForm({ selectedDate }: Props) {
         email,
         phone,
         date: selectedDate,
+        time,
         people,
         depositPaid,
         fullPrice,
@@ -65,6 +67,7 @@ export default function ManualBookingForm({ selectedDate }: Props) {
       setName('')
       setEmail('')
       setPhone('')
+      setTime('')
       setPeople(1)
       setDepositPaid(0)
       setSpecialRequests('')
@@ -131,6 +134,18 @@ export default function ManualBookingForm({ selectedDate }: Props) {
             </select>
           </div>
         )}
+
+        {/* Time */}
+        <div className="flex flex-col gap-1">
+          <label className="text-[10px] font-bold uppercase tracking-wide text-[#555]">Hora</label>
+          <input
+            required
+            type="time"
+            value={time}
+            onChange={(e) => setTime(e.target.value)}
+            className={inputClass}
+          />
+        </div>
 
         {/* People (only for per-person tiers) */}
         {selectedTier && isPerPerson && (

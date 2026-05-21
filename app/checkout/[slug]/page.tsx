@@ -7,7 +7,7 @@ import { z } from 'zod'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { experiences } from '@/lib/experiences'
-import { ChevronLeft, Lock, Users, Calendar, Phone, Mail, User, MessageSquare, ShoppingCart } from 'lucide-react'
+import { ChevronLeft, Lock, Users, Calendar, Phone, Mail, User, MessageSquare, ShoppingCart, Clock } from 'lucide-react'
 import { useI18n } from '@/components/providers/I18nProvider'
 
 const CUTOFF_HOUR = 23
@@ -49,6 +49,7 @@ const schema = z.object({
       (val) => !val || val >= getMinBookingDate(),
       'Reservations for this date are closed. Please select a later date.'
     ),
+  time: z.string().min(1, 'Please select a time'),
   people: z.coerce.number().int().min(1, 'Min 1 person').max(20, 'Max 20 people'),
   tierLabel: z.string().min(1, 'Please select an option'),
   tierPrice: z.coerce.number().positive(),
@@ -86,22 +87,23 @@ export default function CheckoutPage({ params }: { params: { slug: string } }) {
       people: 1,
       tierLabel: defaultTier?.label ?? '',
       tierPrice: defaultTier?.price ?? experience.price,
+      time: '',
     },
   })
 
   const [submitting, setSubmitting] = useState(false)
   const [serverError, setServerError] = useState<string | null>(null)
-  const [dateAvailability, setDateAvailability] = useState<{ checking: boolean; blocked: boolean; reason: string }>({ checking: false, blocked: false, reason: '' })
+  const [dateAvailability, setDateAvailability] = useState<{ checking: boolean; blocked: boolean; reason: string; blockedTimes: string[] }>({ checking: false, blocked: false, reason: '', blockedTimes: [] })
 
   const checkAvailability = useCallback(async (date: string) => {
     if (!date) return
-    setDateAvailability({ checking: true, blocked: false, reason: '' })
+    setDateAvailability({ checking: true, blocked: false, reason: '', blockedTimes: [] })
     try {
       const res = await fetch(`/api/availability?date=${date}&slug=${params.slug}`)
       const data = await res.json()
-      setDateAvailability({ checking: false, blocked: !data.available, reason: data.reason ?? '' })
+      setDateAvailability({ checking: false, blocked: !data.available, reason: data.reason ?? '', blockedTimes: data.blockedTimes ?? [] })
     } catch {
-      setDateAvailability({ checking: false, blocked: false, reason: '' })
+      setDateAvailability({ checking: false, blocked: false, reason: '', blockedTimes: [] })
     }
   }, [params.slug])
 
@@ -116,6 +118,12 @@ export default function CheckoutPage({ params }: { params: { slug: string } }) {
   const fullTotal = isFlat ? tierPrice : tierPrice * people
   const remainingAtVenue = fullTotal - depositTotal
   const hasDeposit = selectedTier?.deposit !== undefined
+
+  const timeOptions = Array.from({ length: 25 }, (_, i) => {
+    const h = Math.floor(i / 2) + 8
+    const m = i % 2 === 0 ? '00' : '30'
+    return `${h.toString().padStart(2, '0')}:${m}`
+  })
 
   async function onSubmit(data: FormData) {
     setSubmitting(true)
@@ -239,7 +247,7 @@ export default function CheckoutPage({ params }: { params: { slug: string } }) {
                   />
                   {isFlat && <p className="text-xs text-[#999] mt-1">{t.checkout_flat_note} (máx. {experience.maxGroupSize} pers.)</p>}
                 </Field>
-                <div className="sm:col-span-2">
+                <div>
                   <Field label={t.checkout_date} icon={<Calendar className="w-4 h-4" />} error={errors.date?.message}>
                     <input
                       {...register('date')}
@@ -272,6 +280,25 @@ export default function CheckoutPage({ params }: { params: { slug: string } }) {
                         {t.checkout_closing}
                       </p>
                     )}
+                  </Field>
+                </div>
+                <div>
+                  <Field label={(t as any).checkout_time || 'Hora'} icon={<Clock className="w-4 h-4" />} error={errors.time?.message}>
+                    <select
+                      {...register('time')}
+                      className={inputClass(!!errors.time || dateAvailability.blocked)}
+                      disabled={dateAvailability.blocked || dateAvailability.checking || !watch('date')}
+                    >
+                      <option value="">{watch('date') ? '-- Selecciona hora --' : '-- Selecciona fecha primero --'}</option>
+                      {timeOptions.map((time) => {
+                        const isBlocked = dateAvailability.blockedTimes.includes(time)
+                        return (
+                          <option key={time} value={time} disabled={isBlocked}>
+                            {time} {isBlocked ? '(Completo)' : ''}
+                          </option>
+                        )
+                      })}
+                    </select>
                   </Field>
                 </div>
                 <div className="sm:col-span-2">

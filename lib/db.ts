@@ -23,6 +23,7 @@ export type Booking = {
   email: string
   phone: string
   date: string
+  time: string | null
   people: number
   tierLabel: string
   depositPaid: number
@@ -40,6 +41,7 @@ export type PendingOrder = {
   email: string
   phone: string
   date: string
+  time: string | null
   people: number
   tierLabel: string
   depositPaid: number
@@ -51,6 +53,7 @@ export type PendingOrder = {
 export type AvailabilityBlock = {
   id: string
   date: string
+  time: string | null
   slug: string | null
   reason: string | null
   createdAt: string
@@ -112,15 +115,15 @@ export const db = {
       return data as Booking | null
     },
 
-    async forCalendar(startDate: string, endDate: string): Promise<{ id: string; orderId: string; date: string; slug: string; name: string; people: number }[]> {
+    async forCalendar(startDate: string, endDate: string): Promise<{ id: string; orderId: string; date: string; time: string | null; slug: string; name: string; people: number }[]> {
       const { data, error } = await sb()
         .from('Booking')
-        .select('id,orderId,date,slug,name,people')
+        .select('id,orderId,date,time,slug,name,people')
         .gte('date', startDate)
         .lte('date', endDate)
         .eq('status', 'confirmed')
       if (error) throw error
-      return (data ?? []) as { id: string; orderId: string; date: string; slug: string; name: string; people: number }[]
+      return (data ?? []) as { id: string; orderId: string; date: string; time: string | null; slug: string; name: string; people: number }[]
     },
 
     async upsert(data: Omit<Booking, 'id' | 'createdAt'>): Promise<void> {
@@ -177,7 +180,7 @@ export const db = {
       return (data ?? []) as AvailabilityBlock[]
     },
 
-    async create(data: { date: string; slug?: string | null; reason?: string | null }): Promise<AvailabilityBlock> {
+    async create(data: { date: string; time?: string | null; slug?: string | null; reason?: string | null }): Promise<AvailabilityBlock> {
       const { data: result, error } = await sb()
         .from('AvailabilityBlock')
         .insert({ ...data, id: randomUUID(), createdAt: new Date().toISOString() })
