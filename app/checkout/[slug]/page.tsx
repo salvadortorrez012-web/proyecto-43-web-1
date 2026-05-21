@@ -110,6 +110,9 @@ export default function CheckoutPage({ params }: { params: { slug: string } }) {
   const people = watch('people') || 1
   const tierPrice = watch('tierPrice') || experience.price
   const tierLabel = watch('tierLabel')
+  const selectedTime = watch('time')
+
+  const isTimeCurrentlyBlocked = dateAvailability.blockedTimes.includes(selectedTime)
 
   const selectedTier = experience.pricingTiers?.find((t) => t.label === tierLabel)
   const isFlat = selectedTier?.perPerson === false
@@ -286,7 +289,7 @@ export default function CheckoutPage({ params }: { params: { slug: string } }) {
                   <Field label={(t as any).checkout_time || 'Hora'} icon={<Clock className="w-4 h-4" />} error={errors.time?.message}>
                     <select
                       {...register('time')}
-                      className={inputClass(!!errors.time || dateAvailability.blocked)}
+                      className={inputClass(!!errors.time || dateAvailability.blocked || isTimeCurrentlyBlocked)}
                       disabled={dateAvailability.blocked || dateAvailability.checking || !watch('date')}
                     >
                       <option value="">{watch('date') ? '-- Selecciona hora --' : '-- Selecciona fecha primero --'}</option>
@@ -299,6 +302,11 @@ export default function CheckoutPage({ params }: { params: { slug: string } }) {
                         )
                       })}
                     </select>
+                    {isTimeCurrentlyBlocked && (
+                      <p className="text-xs text-red-600 mt-1 font-medium">
+                        ⛔ Esta hora ya no está disponible.
+                      </p>
+                    )}
                   </Field>
                 </div>
                 <div className="sm:col-span-2">
@@ -313,7 +321,7 @@ export default function CheckoutPage({ params }: { params: { slug: string } }) {
               <div className="bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3">{serverError}</div>
             )}
 
-            <button type="submit" disabled={submitting || dateAvailability.blocked || dateAvailability.checking}
+            <button type="submit" disabled={submitting || dateAvailability.blocked || dateAvailability.checking || isTimeCurrentlyBlocked}
               className="w-full bg-[#f5920a] hover:bg-[#e07e08] active:bg-[#c96d07] disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold text-base py-4 flex items-center justify-center gap-2 transition-colors min-h-[56px]"
             >
               {submitting ? (
