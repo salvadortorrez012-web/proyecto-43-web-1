@@ -74,7 +74,7 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
                 <h1 className="font-bold text-[#222] text-2xl sm:text-3xl lg:text-4xl leading-tight mb-3">
                   {experience.title}
                 </h1>
-                <p className="text-[#1a3a5c] font-medium text-base sm:text-lg mb-5 leading-relaxed">
+                <p className="text-[#1a3a5c] font-medium text-lg sm:text-xl mb-5 leading-relaxed">
                   {experience.subtitle}
                 </p>
 
@@ -113,8 +113,8 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
           {/* Description + highlights + includes */}
           <div className="lg:col-span-2 flex flex-col gap-6">
             <div className="bg-white shadow-sm p-5 sm:p-8">
-              <h2 className="font-bold text-[#222] text-xl mb-4">{t.detail_about}</h2>
-              <p className="text-[#555] text-[19px] leading-relaxed mb-6">{experience.description}</p>
+              <h2 className="font-bold text-[#222] text-2xl mb-4">{t.detail_about}</h2>
+              <p className="text-[#555] text-[20px] sm:text-[22px] leading-relaxed mb-6">{experience.description}</p>
 
               <div className="grid sm:grid-cols-2 gap-6">
                 {/* Highlights */}

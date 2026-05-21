@@ -60,12 +60,12 @@ export default function ExperienceCard({ experience }: ExperienceCardProps) {
             <h3 className="font-bold text-[#222] text-lg leading-snug mb-1.5">
               {experience.title}
             </h3>
-            <p className="text-[#666] text-sm leading-relaxed mb-3 line-clamp-2">
+            <p className="text-[#666] text-base leading-relaxed mb-3 line-clamp-2">
               {experience.subtitle}
             </p>
             <ul className="hidden sm:flex flex-col gap-1 mb-3">
               {experience.highlights.slice(0, 3).map((h, i) => (
-                <li key={i} className="text-[12px] text-[#555] flex items-start gap-1.5">
+                <li key={i} className="text-sm text-[#555] flex items-start gap-1.5">
                   <span className="text-[#1a3a5c] mt-0.5 flex-shrink-0">✓</span>
                   {h}
                 </li>
