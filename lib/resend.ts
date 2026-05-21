@@ -112,8 +112,8 @@ function buildEmailHtml(data: BookingEmailData, remainingDue: number): string {
       </div>
 
       <p style="color:#888;font-size:13px;text-align:center;margin:0">
-        Questions? Call us at <a href="tel:+34822684504" style="color:#1a3a5c;font-weight:600">+34 822 68 45 04</a>
-        or <a href="https://wa.me/34822684504" style="color:#25D366;font-weight:600">WhatsApp</a>
+        Questions? Call us at <a href="tel:+34637940875" style="color:#1a3a5c;font-weight:600">+34 637 94 08 75</a> 
+        or <a href="https://wa.me/34637940875" style="color:#25D366;font-weight:600">WhatsApp</a>
       </p>
     </div>
 

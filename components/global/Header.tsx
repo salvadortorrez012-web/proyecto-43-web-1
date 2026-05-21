@@ -38,7 +38,7 @@ export default function Header() {
             {locale === 'es' ? '🇬🇧' : '🇪🇸'} {t.lang_toggle}
           </button>
           <div className="flex items-center gap-4 text-[#888] flex-shrink-0">
-            <a href="https://wa.me/34822684504" target="_blank" rel="noopener noreferrer" className="hover:text-[#25D366] transition-colors p-1"><WhatsAppIcon className="w-4 h-4" /></a>
+            <a href="https://wa.me/34637940875" target="_blank" rel="noopener noreferrer" className="hover:text-[#25D366] transition-colors p-1"><WhatsAppIcon className="w-4 h-4" /></a>
             <a href="mailto:info@tenerifedreamsexcursion.com" className="hover:text-[#1a3a5c] transition-colors p-1"><Mail className="w-4 h-4" /></a>
             <Link href="/cart" className="hover:text-[#1a3a5c] transition-colors p-1"><ShoppingCart className="w-4 h-4" /></Link>
           </div>
@@ -67,9 +67,9 @@ export default function Header() {
 
         {/* Desktop: phone + hours + nav */}
         <div className="hidden md:flex items-center gap-5 lg:gap-6">
-          <a href="tel:+34822684504" className="flex items-center gap-1.5 text-[13px] text-[#1a3a5c] hover:text-[#0d2645] transition-colors font-medium whitespace-nowrap">
+          <a href="tel:+34637940875" className="flex items-center gap-1.5 text-[13px] text-[#1a3a5c] hover:text-[#0d2645] transition-colors font-medium whitespace-nowrap">
             <Phone className="w-3.5 h-3.5 flex-shrink-0" />
-            +34 822 68 45 04
+            +34 637 94 08 75
           </a>
           <div className="flex items-center gap-1.5 text-[13px] text-[#666] whitespace-nowrap">
             <Clock className="w-3.5 h-3.5 text-[#1a3a5c] flex-shrink-0" />
@@ -92,7 +92,7 @@ export default function Header() {
           <Link href="/cart" className="text-[#888] hover:text-[#1a3a5c] p-2.5 transition-colors">
             <ShoppingCart className="w-5 h-5" />
           </Link>
-          <a href="tel:+34822684504" className="text-[#1a3a5c] p-2.5">
+          <a href="tel:+34637940875" className="text-[#1a3a5c] p-2.5">
             <Phone className="w-5 h-5" />
           </a>
           <button
@@ -127,8 +127,8 @@ export default function Header() {
           >
             {/* Quick info */}
             <div className="flex items-center justify-around px-4 py-3 bg-[#f7f7f7] border-b border-gray-100 text-[13px]">
-              <a href="tel:+34822684504" className="flex items-center gap-2 text-[#1a3a5c] font-semibold">
-                <Phone className="w-4 h-4" /> +34 822 68 45 04
+              <a href="tel:+34637940875" className="flex items-center gap-2 text-[#1a3a5c] font-semibold">
+                <Phone className="w-4 h-4" /> +34 637 94 08 75
               </a>
               <span className="text-gray-300">|</span>
               <div className="flex items-center gap-1.5 text-[#666]">
@@ -161,7 +161,7 @@ export default function Header() {
 
             <div className="mx-4 mb-4 mt-1">
               <a
-                href="https://wa.me/34822684504"
+                href="https://wa.me/34637940875"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 w-full bg-[#25D366] text-white font-bold text-sm py-3.5 rounded-xl"

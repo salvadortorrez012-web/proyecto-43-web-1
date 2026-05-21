@@ -156,8 +156,8 @@ export default function FaqPage() {
           <p className="font-bold mb-2">Still have questions?</p>
           <p className="text-sm mb-4 text-white/90">Our team responds in less than 10 minutes</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a href="tel:+34822684504" className="bg-white text-[#f5920a] font-bold text-sm px-6 py-2.5 hover:bg-gray-50 transition-colors">
-              +34 822 68 45 04
+            <a href="tel:+34637940875" className="bg-white text-[#f5920a] font-bold text-sm px-6 py-2.5 hover:bg-gray-50 transition-colors">
+              +34 637 94 08 75
             </a>
             <Link href="/#contacto" className="bg-white/20 hover:bg-white/30 text-white font-bold text-sm px-6 py-2.5 transition-colors">
               Contact Us

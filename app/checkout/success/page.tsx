@@ -32,14 +32,14 @@ export default function CheckoutSuccessPage({
 
           <div className="flex flex-col gap-3">
             <a
-              href="tel:+34822684504"
+              href="tel:+34637940875"
               className="flex items-center justify-center gap-2 w-full border border-[#1a3a5c] text-[#1a3a5c] font-semibold text-sm py-3 hover:bg-blue-50 transition-colors"
             >
               <Phone className="w-4 h-4" />
               +34 822 68 45 04
             </a>
             <a
-              href="https://wa.me/34822684504"
+              href="https://wa.me/34637940875"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 w-full bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold text-sm py-3 transition-colors"

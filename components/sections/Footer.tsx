@@ -126,7 +126,7 @@ export default function Footer() {
                 <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
                   <Phone className="w-4 h-4 text-white" />
                 </div>
-                <a href="tel:+34822684504" className="hover:underline text-white/90">+34 822 68 45 04</a>
+                <a href="tel:+34637940875" className="hover:underline text-white/90">+34 637 94 08 75</a>
               </li>
               <li className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
