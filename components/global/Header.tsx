@@ -220,14 +220,9 @@ export default function Header() {
             </nav>
 
             <div className="mx-4 mb-4 mt-1">
-              <a
-                href="https://wa.me/34637940875"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full bg-[#25D366] text-white font-bold text-sm py-3.5 rounded-xl"
-              >
+              <div className="flex items-center justify-center gap-2 w-full bg-[#25D366] text-white font-bold text-sm py-3.5 rounded-xl">
                 <WhatsAppIcon className="w-5 h-5" /> {t.nav_whatsapp}
-              </a>
+              </div>
             </div>
           </motion.div>
         )}
