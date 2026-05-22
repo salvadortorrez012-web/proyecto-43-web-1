@@ -45,20 +45,16 @@ export default function WhatsAppButton() {
         )}
       </AnimatePresence>
 
-      <motion.a
-        href={WHATSAPP_CTA_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={handleClick}
+      <motion.div
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
-        className="w-14 h-14 sm:w-16 sm:h-16 bg-[#25D366] rounded-full shadow-2xl flex items-center justify-center relative animate-float"
-        aria-label="Contactar por WhatsApp"
+        className="w-14 h-14 sm:w-16 sm:h-16 bg-[#25D366] rounded-full shadow-2xl flex items-center justify-center relative animate-float cursor-default"
+        aria-label="WhatsApp"
       >
         <WhatsAppIcon className="w-8 h-8 text-white fill-white" />
         <span className="absolute top-0 right-0 w-4 h-4 bg-green-400 rounded-full border-2 border-white animate-ping" />
         <span className="absolute top-0 right-0 w-4 h-4 bg-green-400 rounded-full border-2 border-white" />
-      </motion.a>
+      </motion.div>
     </div>
   )
 }

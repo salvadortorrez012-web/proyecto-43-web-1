@@ -165,9 +165,9 @@ export default function Footer() {
         <div className="max-w-[1200px] mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-white/70">
           <span>© {new Date().getFullYear()} TenerifeDreamsExcursion.com — All rights reserved</span>
           <div className="flex gap-4">
-            <Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="#" className="hover:text-white transition-colors">Legal Notice</Link>
-            <Link href="#" className="hover:text-white transition-colors">Cookies</Link>
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">Política de Privacidad</Link>
+            <Link href="/legal-notice" className="hover:text-white transition-colors">Aviso Legal</Link>
+            <Link href="/cookies" className="hover:text-white transition-colors">Cookies</Link>
           </div>
         </div>
       </div>
