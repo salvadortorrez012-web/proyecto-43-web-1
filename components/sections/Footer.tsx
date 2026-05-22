@@ -103,18 +103,6 @@ export default function Footer() {
                   FAQ
                 </Link>
               </li>
-              <li>
-                <a href="https://www.instagram.com/trip_tenerife?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline transition-colors flex items-center gap-2 py-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white/50 flex-shrink-0" />
-                  Instagram
-                </a>
-              </li>
-              <li>
-                <a href="https://www.facebook.com/TripTenerife/" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline transition-colors flex items-center gap-2 py-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white/50 flex-shrink-0" />
-                  Facebook
-                </a>
-              </li>
             </ul>
           </div>
 
