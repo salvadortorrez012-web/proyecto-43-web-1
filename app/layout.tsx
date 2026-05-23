@@ -30,9 +30,9 @@ export const metadata: Metadata = {
     type: 'website',
   },
   icons: {
-    icon: '/images/Icon.png',
-    shortcut: '/images/Icon.png',
-    apple: '/images/Icon.png',
+    icon: '/images/favicon.png',
+    shortcut: '/images/favicon.png',
+    apple: '/images/favicon.png',
   },
   robots: {
     index: true,

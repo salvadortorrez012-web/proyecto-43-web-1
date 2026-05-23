@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Phone, Clock, Mail, ShoppingCart, Menu, X, ChevronDown } from 'lucide-react'
+import { Clock, Mail, ShoppingCart, Menu, X, ChevronDown } from 'lucide-react'
 import { useI18n } from '@/components/providers/I18nProvider'
 import type { Locale } from '@/lib/i18n'
 
@@ -116,12 +116,8 @@ export default function Header() {
           </span>
         </Link>
 
-        {/* Desktop: phone + hours + nav */}
+        {/* Desktop: hours + nav */}
         <div className="hidden md:flex items-center gap-5 lg:gap-6">
-          <a href="tel:+34637940875" className="flex items-center gap-1.5 text-[13px] text-[#1a3a5c] hover:text-[#0d2645] transition-colors font-medium whitespace-nowrap">
-            <Phone className="w-3.5 h-3.5 flex-shrink-0" />
-            +34 637 94 08 75
-          </a>
           <div className="flex items-center gap-1.5 text-[13px] text-[#666] whitespace-nowrap">
             <Clock className="w-3.5 h-3.5 text-[#1a3a5c] flex-shrink-0" />
             9h à 22h
@@ -143,9 +139,6 @@ export default function Header() {
           <Link href="/cart" className="text-[#888] hover:text-[#1a3a5c] p-2.5 transition-colors">
             <ShoppingCart className="w-5 h-5" />
           </Link>
-          <a href="tel:+34637940875" className="text-[#1a3a5c] p-2.5">
-            <Phone className="w-5 h-5" />
-          </a>
           <button
             className="text-[#333] p-2.5 transition-colors"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -177,11 +170,7 @@ export default function Header() {
             className="md:hidden bg-white border-t border-gray-100 shadow-2xl"
           >
             {/* Quick info */}
-            <div className="flex items-center justify-around px-4 py-3 bg-[#f7f7f7] border-b border-gray-100 text-[13px]">
-              <a href="tel:+34637940875" className="flex items-center gap-2 text-[#1a3a5c] font-semibold">
-                <Phone className="w-4 h-4" /> +34 637 94 08 75
-              </a>
-              <span className="text-gray-300">|</span>
+            <div className="flex items-center justify-center px-4 py-3 bg-[#f7f7f7] border-b border-gray-100 text-[13px]">
               <div className="flex items-center gap-1.5 text-[#666]">
                 <Clock className="w-4 h-4 text-[#1a3a5c]" /> 9h–22h
               </div>
