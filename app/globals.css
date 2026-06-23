@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'ClashDisplay';
+  src: url('/fonts/ClashDisplay-Variable.woff2') format('woff2'),
+       url('/fonts/ClashDisplay-Variable.woff') format('woff');
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-clash: 'ClashDisplay', system-ui, sans-serif;
+    --font-inter: 'Inter', system-ui, sans-serif;
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white text-trip-dark font-sans antialiased;
+    overflow-x: hidden;
+    /* Smooth momentum scrolling on iOS */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Remove tap highlight on mobile */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Minimum tap target size for interactive elements */
+  button, a {
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    @apply bg-trip-pink text-white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-trip-blue outline-offset-2;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-12 md:py-20;
+  }
+
+  .container-max {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-volcanic bg-clip-text text-transparent;
+  }
+
+  /* Mobile-safe full-width button */
+  .btn-primary {
+    @apply bg-[#f5920a] hover:bg-[#e07e08] active:bg-[#c96d07] text-white font-bold text-sm uppercase tracking-wide px-6 py-3 transition-colors min-h-[44px] flex items-center justify-center;
+  }
+}

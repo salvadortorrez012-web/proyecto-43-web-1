@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model PendingOrder {
+  orderId         String   @id
+  slug            String
+  experienceTitle String
+  name            String
+  email           String
+  phone           String
+  date            String
+  time            String?
+  people          Int
+  tierLabel       String
+  depositPaid     Float
+  fullPrice       Float
+  specialRequests String?
+  createdAt       DateTime @default(now())
+}
+
+model Booking {
+  id              String   @id @default(cuid())
+  orderId         String   @unique
+  slug            String
+  experienceTitle String
+  name            String
+  email           String
+  phone           String
+  date            String
+  time            String?
+  people          Int
+  tierLabel       String
+  depositPaid     Float
+  fullPrice       Float
+  status          String   @default("confirmed")
+  specialRequests String?
+  createdAt       DateTime @default(now())
+}
+
+model AvailabilityBlock {
+  id        String   @id @default(cuid())
+  date      String
+  time      String?
+  slug      String?
+  reason    String?
+  createdAt DateTime @default(now())
+}
